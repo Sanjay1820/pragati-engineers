@@ -126,12 +126,13 @@ document.addEventListener('DOMContentLoaded', () => {
       desc: 'Designed for high-speed waterjet looms weaving synthetic, polyester, and nylon filament fabrics in moist operating conditions. Built with pure grade aluminium with corrosion barrier or stainless steel cladded tube, metal moulded cast bushes, pulsing welding, and sealed hardened journals.',
       applications: 'Waterjet weaving looms, synthetic filament fabrics, polyester, nylon, umbrella cloth, rainwear, and outdoor technical textiles.',
       specs: [
-        { label: 'Loom Width', val: '150 cm to 360 cm (up to 400 cm)' },
-        { label: 'Corrosion Protection', val: 'Pure Grade Anodized Aluminium / Stainless Cladding' },
-        { label: 'Bush & Joint', val: 'Metal Moulded Cast Bushes + Pulsing Welding on both sides' },
-        { label: 'Gears', val: 'Hardened EN-8 Grade Steel Gears' },
-        { label: 'Water Sealing', val: 'Double Lip Moisture Seals on Bearing Journals' },
-        { label: 'Balancing Standard', val: 'Dynamically Balanced at 1200 RPM' }
+        { label: 'Loom Width Range', val: '150 cm to 360 cm (up to 400 cm)' },
+        { label: 'Material', val: 'Pure Grade Aluminium' },
+        { label: 'Bush Construction', val: 'Aluminium Grade Casting' },
+        { label: 'Welding', val: 'Automated Pulsing Welding Technology on both ends' },
+        { label: 'Drive Mechanism', val: 'Slot Type Drive' },
+        { label: 'Corrosion Protection', val: 'Anodized Aluminium' },
+        { label: 'Compatible Looms', val: 'Chinese Waterjet Looms – Haijia, Rijia, Dolphin (Jingyi), Yinchun, Huaxin, Dapeng' }
       ]
     },
     'sulzer': {
