@@ -123,8 +123,14 @@ document.addEventListener('DOMContentLoaded', () => {
         { src: 'assets/images/products/gallery/waterjet_surface.webp', title: 'Corrosion Body' },
         { src: 'assets/images/products/all_cloth_roll_range.webp', title: 'Complete Cloth Roll Range' }
       ],
-      desc: 'Designed for high-speed waterjet looms weaving synthetic, polyester, and nylon filament fabrics in moist operating conditions. Built with pure grade aluminium with corrosion barrier or stainless steel cladded tube, metal moulded cast bushes, pulsing welding, and sealed hardened journals.',
+      desc: 'Designed for high-speed waterjet looms weaving synthetic, polyester, and nylon filament fabrics in moist operating conditions. Built with a pure grade aluminium body, aluminium grade casting bushes, slot type drive, and automated pulsing welding, these rollers deliver high strength, dimensional accuracy and long service life in continuous waterjet operations.',
       applications: 'Waterjet weaving looms, synthetic filament fabrics, polyester, nylon, umbrella cloth, rainwear, and outdoor technical textiles.',
+      features: [
+        'Pure Grade Aluminium body for lightweight, inertia-free take-up rotation.',
+        'Slot Type Drive for positive and reliable power transmission.',
+        'Aluminium Grade Casting Bushes for tight fitment and superior strength.',
+        'Automated Pulsing Welding Technology on both ends for improved structural integrity.'
+      ],
       specs: [
         { label: 'Loom Width Range', val: '150 cm to 360 cm (up to 400 cm)' },
         { label: 'Material', val: 'Pure Grade Aluminium' },

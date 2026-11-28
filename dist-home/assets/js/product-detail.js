@@ -93,6 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { src: 'assets/images/products/gallery/itema_surface.webp', title: 'Surface Profile' },
         { src: 'assets/images/products/all_cloth_roll_range.webp', title: 'Complete Cloth Roll Range' }
       ],
+      desc: 'Engineered specifically for Itema R9500 rapier and A9500 airjet looms. Manufactured with tight journal concentricity, metal moulded cast bushes, pulsing welded joints, and hardened EN-8 gears to withstand high torque pick insertion and eliminate cloth tension variations.',
       desc: 'Pragati Engineers manufactures high-precision cloth rolls for Itema airjet and rapier weaving machines including R9500, R9500-2, A9500, Silver 501, and Galileo RX. Built with a pure grade aluminium pipe, precision metal moulded cast bushes, automated pulsing welding technology, and a 32-teeth EN-8 gear drive, these rollers deliver high strength, dimensional accuracy and long service life in continuous mill operations.',
       applications: 'Itema rapier & airjet looms, complex jacquard weaving, technical textiles, heavy canvas, and high-fashion upholstery.',
       features: [
@@ -123,8 +124,14 @@ document.addEventListener('DOMContentLoaded', () => {
         { src: 'assets/images/products/gallery/waterjet_surface.webp', title: 'Corrosion Body' },
         { src: 'assets/images/products/all_cloth_roll_range.webp', title: 'Complete Cloth Roll Range' }
       ],
-      desc: 'Designed for high-speed waterjet looms weaving synthetic, polyester, and nylon filament fabrics in moist operating conditions. Built with pure grade aluminium with corrosion barrier or stainless steel cladded tube, metal moulded cast bushes, pulsing welding, and sealed hardened journals.',
+      desc: 'Designed for high-speed waterjet looms weaving synthetic, polyester, and nylon filament fabrics in moist operating conditions. Built with a pure grade aluminium body, aluminium grade casting bushes, slot type drive, and automated pulsing welding, these rollers deliver high strength, dimensional accuracy and long service life in continuous waterjet operations.',
       applications: 'Waterjet weaving looms, synthetic filament fabrics, polyester, nylon, umbrella cloth, rainwear, and outdoor technical textiles.',
+      features: [
+        'Pure Grade Aluminium body for lightweight, inertia-free take-up rotation.',
+        'Slot Type Drive for positive and reliable power transmission.',
+        'Aluminium Grade Casting Bushes for tight fitment and superior strength.',
+        'Automated Pulsing Welding Technology on both ends for improved structural integrity.'
+      ],
       specs: [
         { label: 'Loom Width Range', val: '150 cm to 360 cm (up to 400 cm)' },
         { label: 'Material', val: 'Pure Grade Aluminium' },
@@ -725,11 +732,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (detailMainImg) {
           detailMainImg.style.opacity = '0.3';
-          
+
           setTimeout(() => {
             detailMainImg.src = imgObj.src;
             detailMainImg.style.opacity = '1';
-            
+
           }, 150);
         }
       });
@@ -757,85 +764,86 @@ document.addEventListener('DOMContentLoaded', () => {
   const featuresList = document.getElementById('detailFeaturesList');
   if (featuresList) {
     let bullets = [];
-    if (product.features && product.features.length) {
-      bullets = product.features;
-    } else if (product.categorySlug === 'looms') {
-      bullets = [
-        'Pure Grade Aluminium alloy body for lightweight, inertia-free take-up rotation.',
-        'Controlled metal moulded cast bushes for tight fitment and superior strength.',
-        'Dual-sided pulsing welding technology ensuring high structural joint integrity.',
-        'Induction-hardened EN-8 grade gears with tight keyways matching OEM tolerances.'
-      ];
-    } else if (product.categorySlug === 'chrome') {
-      bullets = [
-        'Hard chrome plating up to 200 µm with hardness 60±2 HRC / 850-1000 HV.',
-        'Precision cylindrical grinding accuracy within 0.02 mm Total Indicator Reading.',
-        'Dynamically balanced for smooth, vibration-free web handling up to 600 m/min.',
-        'Super mirror (Ra 0.05-0.1 µm) or uniform matt (Ra 0.4-1.2 µm) surface options.'
-      ];
-    } else if (product.categorySlug === 'cooling-heating') {
-      bullets = [
-        'Internal double-shell jacket or spiral baffle for uniform temperature distribution.',
-        'High-efficiency heat transfer under continuous thermal operating conditions.',
-        'Hydrostatically pressure tested heavy-duty shell for steam/oil safety.',
-        'Computerized dynamic balancing ensuring zero web deflection at peak RPM.'
-      ];
-    } else if (product.categorySlug === 'ss-rollers') {
-      bullets = [
-        'High-grade AISI SS 304 L and SS 316 stainless steel construction.',
-        '100% corrosion and rust resistance against dyes, steam, caustic soda, and acids.',
-        'Ultra-smooth turned and polished surface preventing fabric snagging or creases.',
-        'Available in live shaft or dead shaft with internal precision ball bearings.'
-      ];
-    } else if (product.categorySlug === 'aluminium') {
-      bullets = [
-        'Extruded 6061-T6 / 6082 aircraft-grade seamless aluminium alloy pipe.',
-        'Ultra-low rotational inertia for instant acceleration without web dragging.',
-        'Hard anodizing up to 50 µm for superior wear, abrasion, and scratch resistance.',
-        'Non-marking, rust-proof, and electrically insulated for safe web guiding.'
-      ];
-    } else if (product.categorySlug === 'scroll') {
-      bullets = [
-        'Symmetrical outward spreading action from center to both edges for 100% wrinkle removal.',
-        'Precision welded and polished Round Wire and T-Type Flat spiral scrolls.',
-        'Maintains uniform fabric tension without marking delicate textiles.',
-        'Available in live shaft or dead shaft configurations for textile machines.'
-      ];
-    } else {
-      bullets = [
-        'Calculated crown/camber profile preventing center sag and tension variations.',
-        'Heavy-wall seamless pipe core with induction-hardened stub shaft journals.',
-        'High load capacity for continuous high-pressure pneumatic/hydraulic nip.',
-        'Dynamically balanced to ISO 1940 Grade G2.5 standard for zero-vibration.'
-      ];
+    if (product.categorySlug === 'looms') {
+      if (product.features && product.features.length) {
+        bullets = product.features;
+      } else if (product.categorySlug === 'looms') {
+        bullets = [
+          'Pure Grade Aluminium alloy body for lightweight, inertia-free take-up rotation.',
+          'Controlled metal moulded cast bushes for tight fitment and superior strength.',
+          'Dual-sided pulsing welding technology ensuring high structural joint integrity.',
+          'Induction-hardened EN-8 grade gears with tight keyways matching OEM tolerances.'
+        ];
+      } else if (product.categorySlug === 'chrome') {
+        bullets = [
+          'Hard chrome plating up to 200 µm with hardness 60±2 HRC / 850-1000 HV.',
+          'Precision cylindrical grinding accuracy within 0.02 mm Total Indicator Reading.',
+          'Dynamically balanced for smooth, vibration-free web handling up to 600 m/min.',
+          'Super mirror (Ra 0.05-0.1 µm) or uniform matt (Ra 0.4-1.2 µm) surface options.'
+        ];
+      } else if (product.categorySlug === 'cooling-heating') {
+        bullets = [
+          'Internal double-shell jacket or spiral baffle for uniform temperature distribution.',
+          'High-efficiency heat transfer under continuous thermal operating conditions.',
+          'Hydrostatically pressure tested heavy-duty shell for steam/oil safety.',
+          'Computerized dynamic balancing ensuring zero web deflection at peak RPM.'
+        ];
+      } else if (product.categorySlug === 'ss-rollers') {
+        bullets = [
+          'High-grade AISI SS 304 L and SS 316 stainless steel construction.',
+          '100% corrosion and rust resistance against dyes, steam, caustic soda, and acids.',
+          'Ultra-smooth turned and polished surface preventing fabric snagging or creases.',
+          'Available in live shaft or dead shaft with internal precision ball bearings.'
+        ];
+      } else if (product.categorySlug === 'aluminium') {
+        bullets = [
+          'Extruded 6061-T6 / 6082 aircraft-grade seamless aluminium alloy pipe.',
+          'Ultra-low rotational inertia for instant acceleration without web dragging.',
+          'Hard anodizing up to 50 µm for superior wear, abrasion, and scratch resistance.',
+          'Non-marking, rust-proof, and electrically insulated for safe web guiding.'
+        ];
+      } else if (product.categorySlug === 'scroll') {
+        bullets = [
+          'Symmetrical outward spreading action from center to both edges for 100% wrinkle removal.',
+          'Precision welded and polished Round Wire and T-Type Flat spiral scrolls.',
+          'Maintains uniform fabric tension without marking delicate textiles.',
+          'Available in live shaft or dead shaft configurations for textile machines.'
+        ];
+      } else {
+        bullets = [
+          'Calculated crown/camber profile preventing center sag and tension variations.',
+          'Heavy-wall seamless pipe core with induction-hardened stub shaft journals.',
+          'High load capacity for continuous high-pressure pneumatic/hydraulic nip.',
+          'Dynamically balanced to ISO 1940 Grade G2.5 standard for zero-vibration.'
+        ];
+      }
+
+      featuresList.innerHTML = bullets.map(b => `<div class="feature-bullet"><i class="fa-solid fa-circle-check"></i> ${b}</div>`).join('');
     }
 
-    featuresList.innerHTML = bullets.map(b => `<div class="feature-bullet"><i class="fa-solid fa-circle-check"></i> ${b}</div>`).join('');
-  }
+    // 6. Update WhatsApp Direct Button with pre-filled product query
+    const detailWaBtn = document.getElementById('detailWaBtn');
+    if (detailWaBtn) {
+      const waText = encodeURIComponent(
+        `Hello Pragati Engineers, I visited your website and I am interested in ${product.title} (${product.category}). Please share official quotation, technical drawing, and delivery timeline.`
+      );
+      detailWaBtn.href = `https://api.whatsapp.com/send?phone=917405456380&text=${waText}`;
+    }
 
-  // 6. Update WhatsApp Direct Button with pre-filled product query
-  const detailWaBtn = document.getElementById('detailWaBtn');
-  if (detailWaBtn) {
-    const waText = encodeURIComponent(
-      `Hello Pragati Engineers, I visited your website and I am interested in ${product.title} (${product.category}). Please share official quotation, technical drawing, and delivery timeline.`
-    );
-    detailWaBtn.href = `https://api.whatsapp.com/send?phone=917405456380&text=${waText}`;
-  }
+    // 7. Render 3 Related Products in Spotlight Below
+    const relatedGrid = document.getElementById('relatedCardsGrid');
+    if (relatedGrid) {
+      // Pick other products, prioritizing same category if available
+      const sameCatKeys = Object.keys(productDatabase).filter(k => k !== slug && productDatabase[k].categorySlug === product.categorySlug);
+      const otherCatKeys = Object.keys(productDatabase).filter(k => k !== slug && productDatabase[k].categorySlug !== product.categorySlug);
+      const selectedKeys = [...sameCatKeys, ...otherCatKeys].slice(0, 3);
 
-  // 7. Render 3 Related Products in Spotlight Below
-  const relatedGrid = document.getElementById('relatedCardsGrid');
-  if (relatedGrid) {
-    // Pick other products, prioritizing same category if available
-    const sameCatKeys = Object.keys(productDatabase).filter(k => k !== slug && productDatabase[k].categorySlug === product.categorySlug);
-    const otherCatKeys = Object.keys(productDatabase).filter(k => k !== slug && productDatabase[k].categorySlug !== product.categorySlug);
-    const selectedKeys = [...sameCatKeys, ...otherCatKeys].slice(0, 3);
-
-    relatedGrid.innerHTML = '';
-    selectedKeys.forEach(k => {
-      const p = productDatabase[k];
-      const card = document.createElement('article');
-      card.className = 'product-card';
-      card.innerHTML = `
+      relatedGrid.innerHTML = '';
+      selectedKeys.forEach(k => {
+        const p = productDatabase[k];
+        const card = document.createElement('article');
+        card.className = 'product-card';
+        card.innerHTML = `
         <div class="product-thumb">
           <span class="product-badge-cat">${p.category}</span>
           <img src="${p.mainImg}" alt="${p.title}">
@@ -853,37 +861,37 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         </div>
       `;
-      relatedGrid.appendChild(card);
-    });
-  }
+        relatedGrid.appendChild(card);
+      });
+    }
 
-  // 8. Handle RFQ Form Submission
-  const rfqForm = document.getElementById('detailRfqForm');
-  if (rfqForm) {
-    rfqForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('rfqName')?.value || 'Valued Customer';
-      const company = document.getElementById('rfqCompany')?.value || '';
-      const phone = document.getElementById('rfqPhone')?.value || '';
-      const width = document.getElementById('rfqLoomWidth')?.value || 'Standard';
+    // 8. Handle RFQ Form Submission
+    const rfqForm = document.getElementById('detailRfqForm');
+    if (rfqForm) {
+      rfqForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('rfqName')?.value || 'Valued Customer';
+        const company = document.getElementById('rfqCompany')?.value || '';
+        const phone = document.getElementById('rfqPhone')?.value || '';
+        const width = document.getElementById('rfqLoomWidth')?.value || 'Standard';
 
-      const submitBtn = rfqForm.querySelector('button[type="submit"]');
-      const origText = submitBtn.innerHTML;
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Submitting Technical RFQ...`;
-
-      setTimeout(() => {
-        submitBtn.innerHTML = `<i class="fa-solid fa-check"></i> Quotation Request Received!`;
-        submitBtn.style.background = '#10b981';
+        const submitBtn = rfqForm.querySelector('button[type="submit"]');
+        const origText = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Submitting Technical RFQ...`;
 
         setTimeout(() => {
-          alert(`Thank you, ${name} (${company})!\nYour technical quote request for "${product.title}" has been successfully submitted.\nOur engineering team will review your specifications and contact you at ${phone} with technical drawings & quotation.`);
-          rfqForm.reset();
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = origText;
-          submitBtn.style.background = '';
-        }, 600);
-      }, 1000);
-    });
-  }
-});
+          submitBtn.innerHTML = `<i class="fa-solid fa-check"></i> Quotation Request Received!`;
+          submitBtn.style.background = '#10b981';
+
+          setTimeout(() => {
+            alert(`Thank you, ${name} (${company})!\nYour technical quote request for "${product.title}" has been successfully submitted.\nOur engineering team will review your specifications and contact you at ${phone} with technical drawings & quotation.`);
+            rfqForm.reset();
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = origText;
+            submitBtn.style.background = '';
+          }, 600);
+        }, 1000);
+      });
+    }
+  });
