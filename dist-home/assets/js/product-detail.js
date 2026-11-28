@@ -50,11 +50,11 @@ document.addEventListener('DOMContentLoaded', () => {
       applications: 'Toyota JAT airjet looms, premium cotton spinning, denim, suiting, bed-sheeting, and industrial textile weaving.',
       specs: [
         { label: 'Loom Width Range', val: '190 cm to 390 cm' },
-        { label: 'Material Grade', val: 'Pure Grade Seamless Aluminium / Carbon Steel Core' },
-        { label: 'Bush Technology', val: 'Controlled Metal Moulding Process for consistent dimensions' },
-        { label: 'Joint Welding', val: 'Pulsing Welding Technology on both sides' },
-        { label: 'Drive Gears', val: 'EN-8 Grade Material with Controlled Wear Resistance' },
-        { label: 'Concentricity', val: '< 0.012 mm Total Indicator Reading (TIR)' },
+        { label: 'Material', val: 'Pure Grade Aluminium Pipe' },
+        { label: 'Bush Construction', val: 'Metal Moulded Cast Bushes for tight fitment & strength' },
+        { label: 'Welding Technology', val: 'Pulsing Welding for improved structural integrity' },
+        { label: 'Drive Mechanism', val: 'Key Drive with Bolted End-Side Assembly' },
+        { label: 'Surface Profile', val: 'Longitudinal Fluted / Diamond Knurled / Non-Slip Grip' },
         { label: 'Loom Series', val: 'Toyota JAT610, JAT710, JAT810, JAT910' }
       ]
     },
