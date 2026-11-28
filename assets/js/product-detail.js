@@ -75,11 +75,10 @@ document.addEventListener('DOMContentLoaded', () => {
       specs: [
         { label: 'Loom Width Range', val: '190 cm to 380 cm (Customizable up to 400 cm)' },
         { label: 'Material', val: 'Pure Grade Aluminium Pipe' },
-        { label: 'Bush Construction', val: 'Metal Moulded Cast Bushes for tight fitment & strength' },
-        { label: 'Welding Technology', val: 'Pulsing Welding for improved structural integrity' },
-        { label: 'Drive Mechanism', val: 'Heat-Treated EN-8 Grade Gears with Controlled Hardness' },
-        { label: 'Surface Profile', val: 'Longitudinal Fluted / Diamond Knurled / Non-Slip Grip' },
-        { label: 'Compatible Models', val: 'OmniPlus 800, OmniPlus Summum, OptiMax, TerryPlus' }
+        { label: 'Bush Construction', val: 'Precision Metal Moulded Cast Bushes' },
+        { label: 'Welding Technology', val: 'Automated Pulsing Welding Technology on both ends' },
+        { label: 'Drive Mechanism', val: '26 Teeth EN-8 Grade Gears with Controlled Hardness' },
+        { label: 'Machine Models', val: 'OmniPlus 800, OmniPlus Summum, OptiMax, TerryPlus' }
       ]
     },
     'itema': {
