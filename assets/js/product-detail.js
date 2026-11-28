@@ -93,8 +93,14 @@ document.addEventListener('DOMContentLoaded', () => {
         { src: 'assets/images/products/gallery/itema_surface.webp', title: 'Surface Profile' },
         { src: 'assets/images/products/all_cloth_roll_range.webp', title: 'Complete Cloth Roll Range' }
       ],
-      desc: 'Engineered specifically for Itema R9500 rapier and A9500 airjet looms. Manufactured with tight journal concentricity, metal moulded cast bushes, pulsing welded joints, and hardened EN-8 gears to withstand high torque pick insertion and eliminate cloth tension variations.',
+      desc: 'Pragati Engineers manufactures high-precision cloth rolls for Itema airjet and rapier weaving machines including R9500, R9500-2, A9500, Silver 501, and Galileo RX. Built with a pure grade aluminium pipe, precision metal moulded cast bushes, automated pulsing welding technology, and a 32-teeth EN-8 gear drive, these rollers deliver high strength, dimensional accuracy and long service life in continuous mill operations.',
       applications: 'Itema rapier & airjet looms, complex jacquard weaving, technical textiles, heavy canvas, and high-fashion upholstery.',
+      features: [
+        'Pure Grade Aluminium Pipe for lightweight, inertia-free take-up rotation.',
+        'Automated Pulsing Welding Technology on both ends for improved structural integrity.',
+        'Metal Moulded Cast Bushes for tight fitment and superior strength.',
+        '32 Teeth EN-8 Grade Gears with controlled hardness.'
+      ],
       specs: [
         { label: 'Loom Width Range', val: '190 cm to 380 cm' },
         { label: 'Material', val: 'Pure Grade Aluminium Pipe' },
@@ -750,7 +756,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const featuresList = document.getElementById('detailFeaturesList');
   if (featuresList) {
     let bullets = [];
-    if (product.categorySlug === 'looms') {
+    if (product.features && product.features.length) {
+      bullets = product.features;
+    } else if (product.categorySlug === 'looms') {
       bullets = [
         'Pure Grade Aluminium alloy body for lightweight, inertia-free take-up rotation.',
         'Controlled metal moulded cast bushes for tight fitment and superior strength.',
