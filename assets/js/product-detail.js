@@ -357,30 +357,6 @@ document.addEventListener('DOMContentLoaded', () => {
         { label: 'Pressure Rating', val: 'Hydrostatically tested for high pressure steam operation' }
       ]
     },
-    'jacketed-cooling-roller': {
-      title: 'Jacketed Cooling Roller',
-      category: 'Cooling & Heating Rollers',
-      categorySlug: 'cooling-heating',
-      subtitle: 'Precision Dual-Wall Jacketed Heat Exchanger Roller',
-      mainImg: 'assets/images/products/nip_roller.webp',
-      relatedImgs: [
-        { src: 'assets/images/products/nip_roller.webp', title: 'Jacketed Roller' },
-        { src: 'assets/images/products/anti_deflection_roller.webp', title: 'Coolant Journal' },
-        { src: 'assets/images/products/ss_steam_heating_roller.webp', title: 'Double Shell' },
-        { src: 'assets/images/products/standard_chrome_roller.webp', title: 'Hard Chrome Barrel' }
-      ],
-      desc: 'Jacketed Cooling Rollers are specially designed for efficient and uniform cooling in various high-speed industrial applications. Featuring a jacketed dual-wall construction, these rollers allow cooling media (chilled water or glycol) to circulate through the internal chamber, ensuring effective heat transfer and rock-solid consistent surface temperature. Manufactured with precision, they offer cooling efficiency, durability, and reliable performance under continuous production.',
-      applications: 'Continuous high-speed film cooling, polymer sheet casting, coating lines, rubber calenders, hot melt lamination, converting lines.',
-      specs: [
-        { label: 'Construction', val: 'Precision Dual-Wall Concentric Jacketed Shell' },
-        { label: 'Coolant Flow', val: 'High-Velocity Annular Cooling Channel' },
-        { label: 'Surface Options', val: 'Mirror Finish Hard Chrome (Ra < 0.2 µm) or Matt Chrome' },
-        { label: 'Dynamic Balance', val: 'ISO 1940 Grade G2.5 dynamically balanced' },
-        { label: 'Concentricity', val: '< 0.015 mm Total Indicator Reading' },
-        { label: 'Journals', val: 'Precision ground journals machined for rotary joints' }
-      ]
-    },
-
     // ==================== 4. STAINLESS STEEL ROLLERS ====================
     'ss-guide-roller': {
       title: 'Stainless Steel Guide Roller',
@@ -681,7 +657,6 @@ document.addEventListener('DOMContentLoaded', () => {
     'cooling': 'ms-cooling-roller',
     'heating': 'steam-heating-roller',
     'steam-roller': 'steam-heating-roller',
-    'jacketed': 'jacketed-cooling-roller',
     'ss-guide': 'ss-guide-roller',
     'ss-cladded': 'ss-cladded-roller',
     'ss-fluted': 'ss-fluted-roller',

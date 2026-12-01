@@ -276,7 +276,6 @@ document.addEventListener('DOMContentLoaded', () => {
     'ms cooling roller': 'ms-cooling-roller',
     'steam or heating roller': 'steam-heating-roller',
     'steam roller': 'steam-heating-roller',
-    'jacketed cooling roller': 'jacketed-cooling-roller',
     'stainless steel guide roller': 'ss-guide-roller',
     'ss guide roller': 'ss-guide-roller',
     'ss cladded roller': 'ss-cladded-roller',
