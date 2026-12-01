@@ -433,6 +433,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'Stainless Steel Rollers',
       categorySlug: 'ss-rollers',
       subtitle: 'Heavy-Duty Fabric Batching & Winding Roller for Textile Processing',
+      runout: null,
       mainImg: 'assets/images/products/ss_guide_roller_2.webp',
       relatedImgs: [
         { src: 'assets/images/products/ss_guide_roller_2.webp', title: 'Batching Trolley Roller' },
