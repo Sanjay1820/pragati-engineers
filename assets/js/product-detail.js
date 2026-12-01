@@ -169,6 +169,11 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'Looms Cloth Rolls',
       categorySlug: 'looms',
       subtitle: 'High-Precision Cloth Rollers for Somet Thema 11, Super Excel & Alpha Looms',
+      hideStageFooter: true,
+      guarantee2: {
+        title: 'Pulsing Welding Technology',
+        text: 'Metal moulded cast bushes with strong, consistent weld joints on both sides.'
+      },
       mainImg: 'assets/images/products/somet.webp',
       relatedImgs: [
         { src: 'assets/images/products/somet.webp', title: 'Full Roller' },
@@ -176,15 +181,20 @@ document.addEventListener('DOMContentLoaded', () => {
         { src: 'assets/images/products/gallery/somet_surface.webp', title: 'Machined Barrel' },
         { src: 'assets/images/products/all_cloth_roll_range.webp', title: 'Complete Cloth Roll Range' }
       ],
-      desc: 'Manufactured to OEM tolerances for Italian Somet rapier looms including Thema 11E, Thema Super Excel, and Alpha. Features precision ground shaft journals, pure grade aluminium tube, metal moulded cast bushes, pulsing welding, and EN-8 grade gears.',
+      desc: 'Manufactured to OEM tolerances for Italian Somet rapier looms including Thema 11E, Thema Super Excel, and Alpha. Features precision ground shaft journals, pure grade aluminium tube, and metal moulded cast bushes with pulsing welding.',
       applications: 'Somet rapier looms, premium shirting, suiting, furnishing fabrics, and jacquard weaving.',
+      features: [
+        'Pure Grade Aluminium alloy body for lightweight, inertia-free take-up rotation.',
+        'Metal moulded cast bushes for tight fitment and superior strength.',
+        'Pulsing welding technology ensuring high structural joint integrity.',
+        'Precision shaft with Hardened 8 mm Pin Drive for reliable and long service life.'
+      ],
       specs: [
         { label: 'Loom Width Range', val: '190 cm to 380 cm' },
-        { label: 'Barrel Material', val: 'Pure Grade Aluminium Alloy / Precision Carbon Steel' },
-        { label: 'Bush Technology', val: 'Metal Moulded High-Strength Cast Bushes' },
+        { label: 'Material', val: 'Pure Grade Aluminium Alloy / Precision Carbon Steel' },
+        { label: 'Bush Construction', val: 'Metal Moulded High-Strength Cast Bushes' },
         { label: 'Welding', val: 'Controlled Pulsing Welding on both sides' },
-        { label: 'Drive End', val: 'Hardened EN-8 Gears with Precision Keyway' },
-        { label: 'Runout Tolerance', val: '< 0.015 mm across full width' },
+        { label: 'Drive Way', val: 'Hardened 8 mm Pin Drive' },
         { label: 'Loom Models', val: 'Somet Thema 11, Thema 11E, Super Excel, Alpha' }
       ]
     },
@@ -704,9 +714,22 @@ document.addEventListener('DOMContentLoaded', () => {
   if (rfqProductTitle) rfqProductTitle.innerText = product.title;
   if (rfqHiddenProduct) rfqHiddenProduct.value = product.title;
 
+  const stageFooter = document.querySelector('.detail-stage-footer');
+  if (stageFooter && product.hideStageFooter) {
+    stageFooter.style.display = 'none';
+  }
+
   const detailRunoutBadge = document.getElementById('detailRunoutBadge');
   if (detailRunoutBadge && product.runout !== undefined) {
     detailRunoutBadge.innerHTML = `<i class="fa-solid fa-check-double" style="color: #10b981;"></i>${product.runout ? ' ' + product.runout : ''}`;
+  }
+
+  const detailGuarantee2 = document.getElementById('detailGuarantee2');
+  if (detailGuarantee2 && product.guarantee2) {
+    const gTitle = detailGuarantee2.querySelector('strong');
+    const gText = detailGuarantee2.querySelector('p');
+    if (gTitle) gTitle.innerText = product.guarantee2.title;
+    if (gText) gText.innerText = product.guarantee2.text;
   }
 
   // Render Applications / Industries section (Client instruction: "Industry ke Application kari ne ak collum apjo for all rollers")
@@ -747,11 +770,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (detailMainImg) {
           detailMainImg.style.opacity = '0.3';
-          
+
           setTimeout(() => {
             detailMainImg.src = imgObj.src;
             detailMainImg.style.opacity = '1';
-            
+
           }, 150);
         }
       });

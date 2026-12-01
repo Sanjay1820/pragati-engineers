@@ -93,7 +93,6 @@ document.addEventListener('DOMContentLoaded', () => {
         { src: 'assets/images/products/gallery/itema_surface.webp', title: 'Surface Profile' },
         { src: 'assets/images/products/all_cloth_roll_range.webp', title: 'Complete Cloth Roll Range' }
       ],
-      desc: 'Engineered specifically for Itema R9500 rapier and A9500 airjet looms. Manufactured with tight journal concentricity, metal moulded cast bushes, pulsing welded joints, and hardened EN-8 gears to withstand high torque pick insertion and eliminate cloth tension variations.',
       desc: 'Pragati Engineers manufactures high-precision cloth rolls for Itema airjet and rapier weaving machines including R9500, R9500-2, A9500, Silver 501, and Galileo RX. Built with a pure grade aluminium pipe, precision metal moulded cast bushes, automated pulsing welding technology, and a 32-teeth EN-8 gear drive, these rollers deliver high strength, dimensional accuracy and long service life in continuous mill operations.',
       applications: 'Itema rapier & airjet looms, complex jacquard weaving, technical textiles, heavy canvas, and high-fashion upholstery.',
       features: [
@@ -170,6 +169,11 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'Looms Cloth Rolls',
       categorySlug: 'looms',
       subtitle: 'High-Precision Cloth Rollers for Somet Thema 11, Super Excel & Alpha Looms',
+      hideStageFooter: true,
+      guarantee2: {
+        title: 'Pulsing Welding Technology',
+        text: 'Metal moulded cast bushes with strong, consistent weld joints on both sides.'
+      },
       mainImg: 'assets/images/products/somet.webp',
       relatedImgs: [
         { src: 'assets/images/products/somet.webp', title: 'Full Roller' },
@@ -177,15 +181,20 @@ document.addEventListener('DOMContentLoaded', () => {
         { src: 'assets/images/products/gallery/somet_surface.webp', title: 'Machined Barrel' },
         { src: 'assets/images/products/all_cloth_roll_range.webp', title: 'Complete Cloth Roll Range' }
       ],
-      desc: 'Manufactured to OEM tolerances for Italian Somet rapier looms including Thema 11E, Thema Super Excel, and Alpha. Features precision ground shaft journals, pure grade aluminium tube, metal moulded cast bushes, pulsing welding, and EN-8 grade gears.',
+      desc: 'Manufactured to OEM tolerances for Italian Somet rapier looms including Thema 11E, Thema Super Excel, and Alpha. Features precision ground shaft journals, pure grade aluminium tube, and metal moulded cast bushes with pulsing welding.',
       applications: 'Somet rapier looms, premium shirting, suiting, furnishing fabrics, and jacquard weaving.',
+      features: [
+        'Pure Grade Aluminium alloy body for lightweight, inertia-free take-up rotation.',
+        'Metal moulded cast bushes for tight fitment and superior strength.',
+        'Pulsing welding technology ensuring high structural joint integrity.',
+        'Precision shaft with Hardened 8 mm Pin Drive for reliable and long service life.'
+      ],
       specs: [
         { label: 'Loom Width Range', val: '190 cm to 380 cm' },
-        { label: 'Barrel Material', val: 'Pure Grade Aluminium Alloy / Precision Carbon Steel' },
-        { label: 'Bush Technology', val: 'Metal Moulded High-Strength Cast Bushes' },
+        { label: 'Material', val: 'Pure Grade Aluminium Alloy / Precision Carbon Steel' },
+        { label: 'Bush Construction', val: 'Metal Moulded High-Strength Cast Bushes' },
         { label: 'Welding', val: 'Controlled Pulsing Welding on both sides' },
-        { label: 'Drive End', val: 'Hardened EN-8 Gears with Precision Keyway' },
-        { label: 'Runout Tolerance', val: '< 0.015 mm across full width' },
+        { label: 'Drive Way', val: 'Hardened 8 mm Pin Drive' },
         { label: 'Loom Models', val: 'Somet Thema 11, Thema 11E, Super Excel, Alpha' }
       ]
     },
@@ -705,9 +714,22 @@ document.addEventListener('DOMContentLoaded', () => {
   if (rfqProductTitle) rfqProductTitle.innerText = product.title;
   if (rfqHiddenProduct) rfqHiddenProduct.value = product.title;
 
+  const stageFooter = document.querySelector('.detail-stage-footer');
+  if (stageFooter && product.hideStageFooter) {
+    stageFooter.style.display = 'none';
+  }
+
   const detailRunoutBadge = document.getElementById('detailRunoutBadge');
   if (detailRunoutBadge && product.runout !== undefined) {
     detailRunoutBadge.innerHTML = `<i class="fa-solid fa-check-double" style="color: #10b981;"></i>${product.runout ? ' ' + product.runout : ''}`;
+  }
+
+  const detailGuarantee2 = document.getElementById('detailGuarantee2');
+  if (detailGuarantee2 && product.guarantee2) {
+    const gTitle = detailGuarantee2.querySelector('strong');
+    const gText = detailGuarantee2.querySelector('p');
+    if (gTitle) gTitle.innerText = product.guarantee2.title;
+    if (gText) gText.innerText = product.guarantee2.text;
   }
 
   // Render Applications / Industries section (Client instruction: "Industry ke Application kari ne ak collum apjo for all rollers")
@@ -842,29 +864,29 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-    // 6. Update WhatsApp Direct Button with pre-filled product query
-    const detailWaBtn = document.getElementById('detailWaBtn');
-    if (detailWaBtn) {
-      const waText = encodeURIComponent(
-        `Hello Pragati Engineers, I visited your website and I am interested in ${product.title} (${product.category}). Please share official quotation, technical drawing, and delivery timeline.`
-      );
-      detailWaBtn.href = `https://api.whatsapp.com/send?phone=917405456380&text=${waText}`;
-    }
+  // 6. Update WhatsApp Direct Button with pre-filled product query
+  const detailWaBtn = document.getElementById('detailWaBtn');
+  if (detailWaBtn) {
+    const waText = encodeURIComponent(
+      `Hello Pragati Engineers, I visited your website and I am interested in ${product.title} (${product.category}). Please share official quotation, technical drawing, and delivery timeline.`
+    );
+    detailWaBtn.href = `https://api.whatsapp.com/send?phone=917405456380&text=${waText}`;
+  }
 
-    // 7. Render 3 Related Products in Spotlight Below
-    const relatedGrid = document.getElementById('relatedCardsGrid');
-    if (relatedGrid) {
-      // Pick other products, prioritizing same category if available
-      const sameCatKeys = Object.keys(productDatabase).filter(k => k !== slug && productDatabase[k].categorySlug === product.categorySlug);
-      const otherCatKeys = Object.keys(productDatabase).filter(k => k !== slug && productDatabase[k].categorySlug !== product.categorySlug);
-      const selectedKeys = [...sameCatKeys, ...otherCatKeys].slice(0, 3);
+  // 7. Render 3 Related Products in Spotlight Below
+  const relatedGrid = document.getElementById('relatedCardsGrid');
+  if (relatedGrid) {
+    // Pick other products, prioritizing same category if available
+    const sameCatKeys = Object.keys(productDatabase).filter(k => k !== slug && productDatabase[k].categorySlug === product.categorySlug);
+    const otherCatKeys = Object.keys(productDatabase).filter(k => k !== slug && productDatabase[k].categorySlug !== product.categorySlug);
+    const selectedKeys = [...sameCatKeys, ...otherCatKeys].slice(0, 3);
 
-      relatedGrid.innerHTML = '';
-      selectedKeys.forEach(k => {
-        const p = productDatabase[k];
-        const card = document.createElement('article');
-        card.className = 'product-card';
-        card.innerHTML = `
+    relatedGrid.innerHTML = '';
+    selectedKeys.forEach(k => {
+      const p = productDatabase[k];
+      const card = document.createElement('article');
+      card.className = 'product-card';
+      card.innerHTML = `
         <div class="product-thumb">
           <span class="product-badge-cat">${p.category}</span>
           <img src="${p.mainImg}" alt="${p.title}">
@@ -882,37 +904,37 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         </div>
       `;
-        relatedGrid.appendChild(card);
-      });
-    }
+      relatedGrid.appendChild(card);
+    });
+  }
 
-    // 8. Handle RFQ Form Submission
-    const rfqForm = document.getElementById('detailRfqForm');
-    if (rfqForm) {
-      rfqForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('rfqName')?.value || 'Valued Customer';
-        const company = document.getElementById('rfqCompany')?.value || '';
-        const phone = document.getElementById('rfqPhone')?.value || '';
-        const width = document.getElementById('rfqLoomWidth')?.value || 'Standard';
+  // 8. Handle RFQ Form Submission
+  const rfqForm = document.getElementById('detailRfqForm');
+  if (rfqForm) {
+    rfqForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('rfqName')?.value || 'Valued Customer';
+      const company = document.getElementById('rfqCompany')?.value || '';
+      const phone = document.getElementById('rfqPhone')?.value || '';
+      const width = document.getElementById('rfqLoomWidth')?.value || 'Standard';
 
-        const submitBtn = rfqForm.querySelector('button[type="submit"]');
-        const origText = submitBtn.innerHTML;
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Submitting Technical RFQ...`;
+      const submitBtn = rfqForm.querySelector('button[type="submit"]');
+      const origText = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Submitting Technical RFQ...`;
+
+      setTimeout(() => {
+        submitBtn.innerHTML = `<i class="fa-solid fa-check"></i> Quotation Request Received!`;
+        submitBtn.style.background = '#10b981';
 
         setTimeout(() => {
-          submitBtn.innerHTML = `<i class="fa-solid fa-check"></i> Quotation Request Received!`;
-          submitBtn.style.background = '#10b981';
-
-          setTimeout(() => {
-            alert(`Thank you, ${name} (${company})!\nYour technical quote request for "${product.title}" has been successfully submitted.\nOur engineering team will review your specifications and contact you at ${phone} with technical drawings & quotation.`);
-            rfqForm.reset();
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = origText;
-            submitBtn.style.background = '';
-          }, 600);
-        }, 1000);
-      });
-    }
-  });
+          alert(`Thank you, ${name} (${company})!\nYour technical quote request for "${product.title}" has been successfully submitted.\nOur engineering team will review your specifications and contact you at ${phone} with technical drawings & quotation.`);
+          rfqForm.reset();
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = origText;
+          submitBtn.style.background = '';
+        }, 600);
+      }, 1000);
+    });
+  }
+});
