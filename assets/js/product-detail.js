@@ -146,6 +146,11 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'Looms Cloth Rolls',
       categorySlug: 'looms',
       subtitle: 'Heavy-Duty Projectile & Rapier Loom Cloth Rollers for Sulzer G6200 / G6300 / P7100',
+      hideStageFooter: true,
+      guarantee2: {
+        title: 'Pulsing Welding Technology',
+        text: 'Strong, consistent weld joints for durable and reliable assembly.'
+      },
       mainImg: 'assets/images/products/sulzar.webp',
       relatedImgs: [
         { src: 'assets/images/products/sulzar.webp', title: 'Full Roller' },
@@ -155,13 +160,19 @@ document.addEventListener('DOMContentLoaded', () => {
       ],
       desc: 'Heavy-duty take-up cloth rollers manufactured for Sulzer projectile (P7100, P7200, P7300, PU) and rapier (G6200, G6300) weaving machines. Engineered to withstand heavy fabric roll weight and continuous high warp tension without bowing.',
       applications: 'Wide projectile looms, heavy denim, canvas, geotextiles, industrial tarpaulins, and dense technical weaves.',
+      features: [
+        'Pure Grade Aluminium alloy body for lightweight, corrosion resistance, and inertia-free take-up rotation.',
+        'High-grip knurling on the roller surface for consistent fabric winding.',
+        'Precision Graded Cast Bushes for long service life and reliable support.',
+        'Pulsing welding technology for strong and durable joints.'
+      ],
       specs: [
         { label: 'Loom Width', val: 'Up to 430 cm (170" to 213" Sulzer Looms)' },
-        { label: 'Construction', val: 'Heavy-Wall Seamless Steel / Pure Grade Aluminium Tube' },
-        { label: 'Bushes & Welding', val: 'Metal Moulded Cast Bushes with Pulsing Welding Technology' },
-        { label: 'Gear Specification', val: 'Induction Hardened EN-8 Grade Heavy Gear' },
-        { label: 'Dynamic Balance', val: 'ISO 1940 Grade G2.5 Tested' },
-        { label: 'Machine Models', val: 'Sulzer P7100, P7150, P7200, P7300, G6200, G6300' }
+        { label: 'Material', val: 'Pure Grade Aluminium' },
+        { label: 'Bush Construction', val: 'Graded Cast Bushes' },
+        { label: 'Surface', val: 'High-Grip Knurling on Roller Body' },
+        { label: 'Machine Models', val: 'Sulzer P7100, P7150, P7200, P7300, G6200, G6300' },
+        { label: 'Type', val: 'Projectile & Rapier Loom Cloth Rollers' }
       ]
     },
     'somet': {
