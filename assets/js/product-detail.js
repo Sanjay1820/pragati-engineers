@@ -410,6 +410,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'Stainless Steel Rollers',
       categorySlug: 'ss-rollers',
       subtitle: 'High-Strength MS / EN8 Core with SS304 / SS316 Heavy Cladding',
+      runout: 'Micro Runout ≤ 0.05 mm',
       mainImg: 'assets/images/products/ss_cladded_roller.webp',
       relatedImgs: [
         { src: 'assets/images/products/ss_cladded_roller.webp', title: 'SS Cladded Body' },
@@ -419,11 +420,12 @@ document.addEventListener('DOMContentLoaded', () => {
       ],
       desc: 'Heavy-duty roller with MS / EN8 solid steel core and AISI SS304 / SS316 cladding for high structural rigidity plus complete corrosion resistance. The stainless steel shell is welded and precision ground to achieve perfect concentricity and long life. Provides excellent resistance against water, chemicals, and steam in textile processing. Widely used in dyeing ranges, washing, and bleaching lines as a cost-effective alternative to solid SS rollers.',
       applications: 'Textile dyeing ranges, continuous washing & bleaching lines, acid processing tanks, cost-effective solid stainless steel alternative.',
+      features: [],
       specs: [
         { label: 'Core Material', val: 'High-Tensile Heavy-Wall MS / EN8 Solid Core' },
         { label: 'Cladding Material', val: 'AISI SS 304 / AISI SS 316 Stainless Steel Shell' },
         { label: 'Cladding Process', val: 'Full-length welded sleeve with thermal shrink fit' },
-        { label: 'Concentricity & Grinding', val: 'Precision ground to < 0.02 mm TIR' },
+        { label: 'Concentricity & Grinding', val: 'Precision ground to 0.02 – 0.05 mm TIR' },
         { label: 'Corrosion Immunity', val: '100% rust-free against water, caustic soda, steam' },
         { label: 'Cost Advantage', val: 'High rigidity of steel at a fraction of solid SS cost' }
       ]
