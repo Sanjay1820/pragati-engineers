@@ -456,6 +456,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'Stainless Steel Rollers',
       categorySlug: 'ss-rollers',
       subtitle: 'Textile Wrinkle-Removal & Fabric Spreading Fluted Roller',
+      hideStageFooter: true,
       mainImg: 'assets/images/products/ss_fluted_roller.webp',
       relatedImgs: [
         { src: 'assets/images/products/ss_fluted_roller.webp', title: 'SS Fluted Roller' },
