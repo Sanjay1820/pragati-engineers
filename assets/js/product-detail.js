@@ -218,7 +218,8 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Mirror Finished Chrome Plated Roller',
       category: 'Chrome Plated Rollers',
       categorySlug: 'chrome',
-      subtitle: 'Super Mirror Finish (Ra 0.05 - 0.1 µm) Optical Release Roller',
+      subtitle: 'Super Mirror Finish (Ra 0.05 – 0.1 µm) Optical Release Roller',
+      runout: '',
       mainImg: 'assets/images/products/mirror_chrome_roller.webp',
       relatedImgs: [
         { src: 'assets/images/products/mirror_chrome_roller.webp', title: 'Mirror Surface View' },
@@ -226,15 +227,17 @@ document.addEventListener('DOMContentLoaded', () => {
         { src: 'assets/images/products/matt_chrome_roller.webp', title: 'Matt Finish' },
         { src: 'assets/images/products/gallery/chrome_mirror_detail.webp', title: 'Mirror Reflection Detail' }
       ],
-      desc: 'High-precision super mirror finished roller with ultra-smooth surface finish Ra 0.05 to 0.1 micron. Hard chrome plating thickness 80-120 microns (up to 200 microns) with hardness 850-1000 HV, diamond buffed to high-gloss optical mirror for excellent release properties. 100% concentricity and computerized dynamic balancing ensures vibration-free, scratch-free web handling. Provides non-stick, easy-clean, and anti-marking performance.',
+      desc: 'High-precision super mirror finished roller with ultra-smooth surface finish Ra 0.05 to 0.1 µm. Hard chrome plating thickness 80–120 µm (up to 200 µm as required) with hardness 850–1000 HV. Grinding accuracy 0.02 – 0.05 mm, and dynamically balanced for high-speed operation up to 600 m/min. Provides non-stick, easy-clean, and anti-marking performance with excellent release properties.',
       applications: 'BOPP, CPP, PET optical film casting, extrusion lamination, corona treatment, super-calender, release film, solar backsheet, touchscreen film lines.',
+      features: [],
       specs: [
         { label: 'Maximum Roller Length', val: 'Up to 5000 mm' },
         { label: 'Maximum Roller Diameter', val: 'Up to 800 mm' },
         { label: 'Surface Roughness (Ra)', val: 'Ra 0.05 to 0.1 µm (Super Mirror Finish)' },
         { label: 'Chrome Plating Thickness', val: '80 to 120 µm (Up to 200 µm as required)' },
+        { label: 'Grinding Accuracy', val: '0.02 – 0.05 mm (TIR)' },
         { label: 'Plating Hardness', val: '850 to 1000 HV' },
-        { label: 'Concentricity & Balancing', val: '100% Dynamic Balanced (< 0.01 mm Runout)' },
+        { label: 'Dynamic Balancing', val: '100% Dynamically Balanced for line speeds up to 600 m/min' },
         { label: 'Surface Performance', val: 'Non-stick, scratch-free, high-gloss mirror buffed' }
       ]
     },
@@ -699,8 +702,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (rfqHiddenProduct) rfqHiddenProduct.value = product.title;
 
   const detailRunoutBadge = document.getElementById('detailRunoutBadge');
-  if (detailRunoutBadge && product.runout) {
-    detailRunoutBadge.innerHTML = `<i class="fa-solid fa-check-double" style="color: #10b981;"></i> ${product.runout}`;
+  if (detailRunoutBadge && product.runout !== undefined) {
+    detailRunoutBadge.innerHTML = `<i class="fa-solid fa-check-double" style="color: #10b981;"></i>${product.runout ? ' ' + product.runout : ''}`;
   }
 
   // Render Applications / Industries section (Client instruction: "Industry ke Application kari ne ak collum apjo for all rollers")
@@ -773,7 +776,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const featuresList = document.getElementById('detailFeaturesList');
   if (featuresList) {
     let bullets = [];
-    if (product.features && product.features.length) {
+    if (Array.isArray(product.features)) {
       bullets = product.features;
     } else if (product.categorySlug === 'looms') {
       bullets = [
@@ -826,7 +829,13 @@ document.addEventListener('DOMContentLoaded', () => {
       ];
     }
 
-    featuresList.innerHTML = bullets.map(b => `<div class="feature-bullet"><i class="fa-solid fa-circle-check"></i> ${b}</div>`).join('');
+    if (bullets.length === 0) {
+      featuresList.innerHTML = '';
+      featuresList.style.display = 'none';
+    } else {
+      featuresList.style.display = '';
+      featuresList.innerHTML = bullets.map(b => `<div class="feature-bullet"><i class="fa-solid fa-circle-check"></i> ${b}</div>`).join('');
+    }
   }
 
   // 6. Update WhatsApp Direct Button with pre-filled product query
