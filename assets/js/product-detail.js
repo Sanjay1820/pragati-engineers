@@ -483,6 +483,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'Stainless Steel Rollers',
       categorySlug: 'ss-rollers',
       subtitle: 'Seamless Stainless Steel Pipe Precision Turned Industrial Roller',
+      runout: 'Micro Runout < 0.05 mm',
       mainImg: 'assets/images/products/ss_guide_roller.webp',
       relatedImgs: [
         { src: 'assets/images/products/ss_guide_roller.webp', title: 'SS Turned Surface' },
