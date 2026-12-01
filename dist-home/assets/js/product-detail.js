@@ -301,6 +301,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'Cooling & Heating Rollers',
       categorySlug: 'cooling-heating',
       subtitle: 'Heavy-Duty Internal Spiral Baffle Chill Roller (up to 5000 mm)',
+      runout: 'Micro Runout ≤ 0.05 mm',
       mainImg: 'assets/images/products/ss_steam_heating_roller.webp',
       relatedImgs: [
         { src: 'assets/images/products/ss_steam_heating_roller.webp', title: 'Cooling Shell View' },
@@ -310,6 +311,12 @@ document.addEventListener('DOMContentLoaded', () => {
       ],
       desc: 'Heavy-duty Mild Steel (MS) shell construction with an optimized inner jacket or spiral baffled design for uniform coolant flow and efficient heat transfer. Precision ground and hard chrome plated with a high mirror finish (Ra 0.2 µm or better, Ra 0.5 µm standard) to prevent material sticking and corrosion. Premium hard chrome layer offering exceptional wear resistance under continuous thermal load. Dynamically balanced at high operating speeds for smooth, vibration-free rotation.',
       applications: 'Plastic film extrusion, sheet extrusion, extrusion lamination, flexo/gravure printing cooling, coating lines, packaging film chill stands.',
+      features: [
+        'Internal double-shell jacket or spiral baffle for uniform temperature distribution.',
+        'High-efficiency heat transfer under continuous thermal operating conditions.',
+        'Hydrostatically pressure tested heavy-duty shell for strength and safety.',
+        'Computerized dynamic balancing ensuring smooth, defect-free web at each RPM.'
+      ],
       specs: [
         { label: 'Maximum Roller Length', val: 'Up to 5000 mm' },
         { label: 'Maximum Roller Diameter', val: 'Up to 800 mm' },
