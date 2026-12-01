@@ -325,6 +325,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'Cooling & Heating Rollers',
       categorySlug: 'cooling-heating',
       subtitle: 'Uniform Temperature Heat Transfer Industrial Heated Roller',
+      runout: null,
       mainImg: 'assets/images/products/ss_steam_heating_roller.webp',
       relatedImgs: [
         { src: 'assets/images/products/ss_steam_heating_roller.webp', title: 'Steam Heated Roller' },
@@ -334,6 +335,12 @@ document.addEventListener('DOMContentLoaded', () => {
       ],
       desc: 'Steam / Heating Rollers are designed to provide uniform and efficient heat transfer for various industrial processing applications. Manufactured with precision heavy-duty pressure-tested steel shells and internal distribution chambers, these rollers ensure consistent temperature distribution across the roller surface for optimal processing results. Robust construction guarantees durability, thermal efficiency, and reliable performance under non-stop operating conditions.',
       applications: 'Controlled heating, drying, laminating, calendering, thermal bonding, non-woven fabrics, textile stentering, paper finishing, plastic sheet processing.',
+      features: [
+        'Internal double-shell jacket or spiral baffle for uniform temperature distributions.',
+        'High-efficiency heat transfer under continuous thermal operating conditions.',
+        'Hydrostatically pressure tested heavy-duty shell for strength and safety.',
+        'Computerized dynamic balancing ensuring smooth, defect-free web at each RPM.'
+      ],
       specs: [
         { label: 'Heating Medium', val: 'Steam, Hot Water, or Thermic Fluid (Hot Oil)' },
         { label: 'Construction', val: 'Heavy-Wall Boiler Quality / Carbon Steel Shell' },
@@ -731,8 +738,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const detailRunoutBadge = document.getElementById('detailRunoutBadge');
-  if (detailRunoutBadge && product.runout !== undefined) {
-    detailRunoutBadge.innerHTML = `<i class="fa-solid fa-check-double" style="color: #10b981;"></i>${product.runout ? ' ' + product.runout : ''}`;
+  if (detailRunoutBadge) {
+    if (product.runout === null) {
+      detailRunoutBadge.style.display = 'none';
+    } else if (product.runout !== undefined) {
+      detailRunoutBadge.innerHTML = `<i class="fa-solid fa-check-double" style="color: #10b981;"></i>${product.runout ? ' ' + product.runout : ''}`;
+    }
   }
 
   const detailGuarantee2 = document.getElementById('detailGuarantee2');
