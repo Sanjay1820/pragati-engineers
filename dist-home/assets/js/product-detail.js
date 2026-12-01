@@ -93,6 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { src: 'assets/images/products/gallery/itema_surface.webp', title: 'Surface Profile' },
         { src: 'assets/images/products/all_cloth_roll_range.webp', title: 'Complete Cloth Roll Range' }
       ],
+      desc: 'Engineered specifically for Itema R9500 rapier and A9500 airjet looms. Manufactured with tight journal concentricity, metal moulded cast bushes, pulsing welded joints, and hardened EN-8 gears to withstand high torque pick insertion and eliminate cloth tension variations.',
       desc: 'Pragati Engineers manufactures high-precision cloth rolls for Itema airjet and rapier weaving machines including R9500, R9500-2, A9500, Silver 501, and Galileo RX. Built with a pure grade aluminium pipe, precision metal moulded cast bushes, automated pulsing welding technology, and a 32-teeth EN-8 gear drive, these rollers deliver high strength, dimensional accuracy and long service life in continuous mill operations.',
       applications: 'Itema rapier & airjet looms, complex jacquard weaving, technical textiles, heavy canvas, and high-fashion upholstery.',
       features: [
@@ -195,6 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'Chrome Plated Rollers',
       categorySlug: 'chrome',
       subtitle: 'Precision Ground Hard Chrome Plated Industrial Roller (up to 7500 mm)',
+      runout: 'Micro Runout < 0.05 mm',
       mainImg: 'assets/images/products/standard_chrome_roller.webp',
       relatedImgs: [
         { src: 'assets/images/products/standard_chrome_roller.webp', title: 'Full Chrome Roller' },
@@ -202,14 +204,16 @@ document.addEventListener('DOMContentLoaded', () => {
         { src: 'assets/images/products/matt_chrome_roller.webp', title: 'Matt Finish' },
         { src: 'assets/images/products/nip_roller.webp', title: 'Nip Roller Assembly' }
       ],
-      desc: 'Precision engineered industrial roller manufactured from high-grade MS, EN8, EN19 or SS pipe and solid shaft. Surface is precision turned, cylindrical ground, and hard chrome plated with 40 to 80 microns thickness (customizable up to 200 microns). Hardness achieved 60±2 HRC / 800-1000 HV with excellent wear, corrosion, and chemical resistance. Grinding accuracy within 0.02 mm and dynamically balanced for high-speed operation up to 600 m/min.',
+      desc: 'Precision engineered industrial roller manufactured from high-grade MS, EN8, EN19 or SS pipe and solid shaft. Surface is precision turned, cylindrical ground, and hard chrome plated with 40 to 80 microns thickness (customizable up to 200 microns). Hardness achieved 60±2 HRC / 800 – 1000 HV with excellent wear, corrosion, and chemical resistance. Grinding accuracy within 0.02 – 0.05 mm, micro runout < 0.05 mm, and dynamically balanced for high-speed operation up to 600 m/min.',
       applications: 'Printing, lamination, textile wet & dry processing, paper mills, plastic film extrusion, flexible packaging, converting machinery.',
+      features: [],
       specs: [
         { label: 'Maximum Roller Length', val: 'Up to 7500 mm' },
         { label: 'Maximum Roller Diameter', val: 'Up to 800 mm' },
         { label: 'Chrome Plating Thickness', val: '40 to 80 µm (Customizable up to 200 µm)' },
-        { label: 'Surface Hardness', val: '60±2 HRC / 800 - 1000 HV' },
-        { label: 'Grinding Accuracy', val: 'Within 0.02 mm Total Indicator Reading (TIR)' },
+        { label: 'Surface Hardness', val: '60±2 HRC / 800 – 1000 HV' },
+        { label: 'Grinding Accuracy', val: '0.02 – 0.05 mm (Total Indicator Reading, TIR)' },
+        { label: 'Micro Runout', val: '< 0.05 mm' },
         { label: 'Dynamic Balancing', val: 'Dynamically balanced for line speeds up to 600 m/min' },
         { label: 'Core Material', val: 'High-grade MS, EN8, EN19, or Stainless Steel Pipe' }
       ]
@@ -744,11 +748,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (detailMainImg) {
           detailMainImg.style.opacity = '0.3';
-          
+
           setTimeout(() => {
             detailMainImg.src = imgObj.src;
             detailMainImg.style.opacity = '1';
-            
+
           }, 150);
         }
       });
@@ -838,29 +842,29 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // 6. Update WhatsApp Direct Button with pre-filled product query
-  const detailWaBtn = document.getElementById('detailWaBtn');
-  if (detailWaBtn) {
-    const waText = encodeURIComponent(
-      `Hello Pragati Engineers, I visited your website and I am interested in ${product.title} (${product.category}). Please share official quotation, technical drawing, and delivery timeline.`
-    );
-    detailWaBtn.href = `https://api.whatsapp.com/send?phone=917405456380&text=${waText}`;
-  }
+    // 6. Update WhatsApp Direct Button with pre-filled product query
+    const detailWaBtn = document.getElementById('detailWaBtn');
+    if (detailWaBtn) {
+      const waText = encodeURIComponent(
+        `Hello Pragati Engineers, I visited your website and I am interested in ${product.title} (${product.category}). Please share official quotation, technical drawing, and delivery timeline.`
+      );
+      detailWaBtn.href = `https://api.whatsapp.com/send?phone=917405456380&text=${waText}`;
+    }
 
-  // 7. Render 3 Related Products in Spotlight Below
-  const relatedGrid = document.getElementById('relatedCardsGrid');
-  if (relatedGrid) {
-    // Pick other products, prioritizing same category if available
-    const sameCatKeys = Object.keys(productDatabase).filter(k => k !== slug && productDatabase[k].categorySlug === product.categorySlug);
-    const otherCatKeys = Object.keys(productDatabase).filter(k => k !== slug && productDatabase[k].categorySlug !== product.categorySlug);
-    const selectedKeys = [...sameCatKeys, ...otherCatKeys].slice(0, 3);
+    // 7. Render 3 Related Products in Spotlight Below
+    const relatedGrid = document.getElementById('relatedCardsGrid');
+    if (relatedGrid) {
+      // Pick other products, prioritizing same category if available
+      const sameCatKeys = Object.keys(productDatabase).filter(k => k !== slug && productDatabase[k].categorySlug === product.categorySlug);
+      const otherCatKeys = Object.keys(productDatabase).filter(k => k !== slug && productDatabase[k].categorySlug !== product.categorySlug);
+      const selectedKeys = [...sameCatKeys, ...otherCatKeys].slice(0, 3);
 
-    relatedGrid.innerHTML = '';
-    selectedKeys.forEach(k => {
-      const p = productDatabase[k];
-      const card = document.createElement('article');
-      card.className = 'product-card';
-      card.innerHTML = `
+      relatedGrid.innerHTML = '';
+      selectedKeys.forEach(k => {
+        const p = productDatabase[k];
+        const card = document.createElement('article');
+        card.className = 'product-card';
+        card.innerHTML = `
         <div class="product-thumb">
           <span class="product-badge-cat">${p.category}</span>
           <img src="${p.mainImg}" alt="${p.title}">
@@ -878,37 +882,37 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         </div>
       `;
-      relatedGrid.appendChild(card);
-    });
-  }
+        relatedGrid.appendChild(card);
+      });
+    }
 
-  // 8. Handle RFQ Form Submission
-  const rfqForm = document.getElementById('detailRfqForm');
-  if (rfqForm) {
-    rfqForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('rfqName')?.value || 'Valued Customer';
-      const company = document.getElementById('rfqCompany')?.value || '';
-      const phone = document.getElementById('rfqPhone')?.value || '';
-      const width = document.getElementById('rfqLoomWidth')?.value || 'Standard';
+    // 8. Handle RFQ Form Submission
+    const rfqForm = document.getElementById('detailRfqForm');
+    if (rfqForm) {
+      rfqForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('rfqName')?.value || 'Valued Customer';
+        const company = document.getElementById('rfqCompany')?.value || '';
+        const phone = document.getElementById('rfqPhone')?.value || '';
+        const width = document.getElementById('rfqLoomWidth')?.value || 'Standard';
 
-      const submitBtn = rfqForm.querySelector('button[type="submit"]');
-      const origText = submitBtn.innerHTML;
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Submitting Technical RFQ...`;
-
-      setTimeout(() => {
-        submitBtn.innerHTML = `<i class="fa-solid fa-check"></i> Quotation Request Received!`;
-        submitBtn.style.background = '#10b981';
+        const submitBtn = rfqForm.querySelector('button[type="submit"]');
+        const origText = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Submitting Technical RFQ...`;
 
         setTimeout(() => {
-          alert(`Thank you, ${name} (${company})!\nYour technical quote request for "${product.title}" has been successfully submitted.\nOur engineering team will review your specifications and contact you at ${phone} with technical drawings & quotation.`);
-          rfqForm.reset();
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = origText;
-          submitBtn.style.background = '';
-        }, 600);
-      }, 1000);
-    });
-  }
-});
+          submitBtn.innerHTML = `<i class="fa-solid fa-check"></i> Quotation Request Received!`;
+          submitBtn.style.background = '#10b981';
+
+          setTimeout(() => {
+            alert(`Thank you, ${name} (${company})!\nYour technical quote request for "${product.title}" has been successfully submitted.\nOur engineering team will review your specifications and contact you at ${phone} with technical drawings & quotation.`);
+            rfqForm.reset();
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = origText;
+            submitBtn.style.background = '';
+          }, 600);
+        }, 1000);
+      });
+    }
+  });

@@ -195,6 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'Chrome Plated Rollers',
       categorySlug: 'chrome',
       subtitle: 'Precision Ground Hard Chrome Plated Industrial Roller (up to 7500 mm)',
+      runout: 'Micro Runout < 0.05 mm',
       mainImg: 'assets/images/products/standard_chrome_roller.webp',
       relatedImgs: [
         { src: 'assets/images/products/standard_chrome_roller.webp', title: 'Full Chrome Roller' },
@@ -202,14 +203,16 @@ document.addEventListener('DOMContentLoaded', () => {
         { src: 'assets/images/products/matt_chrome_roller.webp', title: 'Matt Finish' },
         { src: 'assets/images/products/nip_roller.webp', title: 'Nip Roller Assembly' }
       ],
-      desc: 'Precision engineered industrial roller manufactured from high-grade MS, EN8, EN19 or SS pipe and solid shaft. Surface is precision turned, cylindrical ground, and hard chrome plated with 40 to 80 microns thickness (customizable up to 200 microns). Hardness achieved 60±2 HRC / 800-1000 HV with excellent wear, corrosion, and chemical resistance. Grinding accuracy within 0.02 mm and dynamically balanced for high-speed operation up to 600 m/min.',
+      desc: 'Precision engineered industrial roller manufactured from high-grade MS, EN8, EN19 or SS pipe and solid shaft. Surface is precision turned, cylindrical ground, and hard chrome plated with 40 to 80 microns thickness (customizable up to 200 microns). Hardness achieved 60±2 HRC / 800 – 1000 HV with excellent wear, corrosion, and chemical resistance. Grinding accuracy within 0.02 – 0.05 mm, micro runout < 0.05 mm, and dynamically balanced for high-speed operation up to 600 m/min.',
       applications: 'Printing, lamination, textile wet & dry processing, paper mills, plastic film extrusion, flexible packaging, converting machinery.',
+      features: [],
       specs: [
         { label: 'Maximum Roller Length', val: 'Up to 7500 mm' },
         { label: 'Maximum Roller Diameter', val: 'Up to 800 mm' },
         { label: 'Chrome Plating Thickness', val: '40 to 80 µm (Customizable up to 200 µm)' },
-        { label: 'Surface Hardness', val: '60±2 HRC / 800 - 1000 HV' },
-        { label: 'Grinding Accuracy', val: 'Within 0.02 mm Total Indicator Reading (TIR)' },
+        { label: 'Surface Hardness', val: '60±2 HRC / 800 – 1000 HV' },
+        { label: 'Grinding Accuracy', val: '0.02 – 0.05 mm (Total Indicator Reading, TIR)' },
+        { label: 'Micro Runout', val: '< 0.05 mm' },
         { label: 'Dynamic Balancing', val: 'Dynamically balanced for line speeds up to 600 m/min' },
         { label: 'Core Material', val: 'High-grade MS, EN8, EN19, or Stainless Steel Pipe' }
       ]
