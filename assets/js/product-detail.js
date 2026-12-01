@@ -242,7 +242,8 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Matt Finished Chrome Plated Roller',
       category: 'Chrome Plated Rollers',
       categorySlug: 'chrome',
-      subtitle: 'Controlled Uniform Dull / Matt Textured (Ra 0.4 - 1.2 µm) Anti-Slip Roller',
+      subtitle: 'Controlled Uniform Dull / Matt Textured (Ra 0.4 – 1.2 µm) Anti-Slip Roller',
+      runout: 'Micro Runout ≤ 0.05 mm',
       mainImg: 'assets/images/products/matt_chrome_roller.webp',
       relatedImgs: [
         { src: 'assets/images/products/matt_chrome_roller.webp', title: 'Matt Chrome Surface' },
@@ -250,8 +251,12 @@ document.addEventListener('DOMContentLoaded', () => {
         { src: 'assets/images/products/mirror_chrome_roller.webp', title: 'Mirror Finish' },
         { src: 'assets/images/products/anti_deflection_roller.webp', title: 'Anti Deflection Profile' }
       ],
-      desc: 'Specially developed matt / dull chrome roller with controlled uniform matt micro-texture surface Ra 0.4 to 1.2 micron. Hard chrome plating 25-50 microns thick with hardness 65±2 HRC for better grip, controlled web traction, and anti-slip web transport. The matt texture provides anti-glare, scratch-hiding, and excellent ink/adhesive anchoring. Precision ground and etched to maintain consistent mattness across full face length.',
+      desc: 'Specially developed matt / dull chrome roller with controlled uniform matt micro-texture surface Ra 0.4 to 1.2 micron. Hard chrome plating 25 – 50 microns thick with hardness 65±2 HRC for better grip, controlled web traction, and anti-slip web transport. The matt texture provides anti-glare, scratch-hiding, and excellent ink/adhesive anchoring. Precision ground and etched to maintain consistent mattness across full face length.',
       applications: 'Lamination, embossing, gravure printing, rubber and polymer processing, textile finishing for uniform web feeding and controlled friction.',
+      features: [
+        'Hard chrome plating up to 200 µm with hardness 65±2 HRC / 850 – 1000 HV.',
+        'Precision cylindrical grinding accuracy of 0.02 – 0.05 mm (TIR).'
+      ],
       specs: [
         { label: 'Maximum Roller Length', val: 'Up to 5000 mm' },
         { label: 'Maximum Roller Diameter', val: 'Up to 800 mm' },
@@ -259,7 +264,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { label: 'Chrome Plating Thickness', val: '25 to 50 µm (Customizable up to 200 µm)' },
         { label: 'Surface Hardness', val: '65±2 HRC' },
         { label: 'Web Traction Benefit', val: 'Controlled friction, anti-slip web transport & anti-glare' },
-        { label: 'Etching Accuracy', val: 'Uniform texture maintained across 100% of face length' }
+        { label: 'Grinding Accuracy', val: '0.02 – 0.05 mm (TIR)' }
       ]
     },
 
@@ -692,6 +697,11 @@ document.addEventListener('DOMContentLoaded', () => {
   if (detailFullDesc) detailFullDesc.innerText = product.desc;
   if (rfqProductTitle) rfqProductTitle.innerText = product.title;
   if (rfqHiddenProduct) rfqHiddenProduct.value = product.title;
+
+  const detailRunoutBadge = document.getElementById('detailRunoutBadge');
+  if (detailRunoutBadge && product.runout) {
+    detailRunoutBadge.innerHTML = `<i class="fa-solid fa-check-double" style="color: #10b981;"></i> ${product.runout}`;
+  }
 
   // Render Applications / Industries section (Client instruction: "Industry ke Application kari ne ak collum apjo for all rollers")
   const detailAppsBlock = document.getElementById('detailAppsBlock');
