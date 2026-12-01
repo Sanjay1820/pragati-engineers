@@ -387,6 +387,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'Stainless Steel Rollers',
       categorySlug: 'ss-rollers',
       subtitle: 'Corrosion-Resistant Fabric & Film Guiding Roller (SS 304 L / SS 316)',
+      runout: null,
       mainImg: 'assets/images/products/ss_guide_roller.webp',
       relatedImgs: [
         { src: 'assets/images/products/ss_guide_roller.webp', title: 'SS Guide Roller' },
@@ -394,11 +395,11 @@ document.addEventListener('DOMContentLoaded', () => {
         { src: 'assets/images/products/ss_fluted_roller.webp', title: 'Fluted Alternative' },
         { src: 'assets/images/products/ss_cladded_roller.webp', title: 'Cladded Body' }
       ],
-      desc: 'Stainless Steel Guide Rollers are specially designed for smooth and efficient fabric processing in Stenter Machines and various other textile wet & dry processing machines. Manufactured from high-quality stainless steel (SS304L or SS316), these rollers offer excellent corrosion resistance, durability, and superior surface finish. Their precision-engineered construction ensures smooth fabric movement, consistent performance, and reliable operation at high processing speeds. Ideal for moisture, chemicals, and demanding textile environments.',
+      desc: 'Stainless Steel Guide Rollers are specially designed for smooth and efficient fabric processing in Stenter Machines and various other textile wet & dry processing machines. Manufactured from high-quality stainless steel (SS304 or SS316), these rollers offer excellent corrosion resistance, durability, and superior surface finish. Their precision-engineered construction ensures smooth fabric movement, consistent performance, and reliable operation at high processing speeds. Ideal for moisture, chemicals, and demanding textile environments.',
       applications: 'Stenter machines, textile dyeing ranges, continuous bleaching, washing ranges, mercerizing, printing, paper and chemical processing lines.',
       specs: [
         { label: 'Maximum Roller Length', val: 'Up to 4000 mm' },
-        { label: 'Maximum Roller Diameter', val: 'Up to 400 mm' },
+        { label: 'Roller Diameter', val: '89 mm – 219 mm' },
         { label: 'Stainless Steel Grades', val: 'AISI SS 304 L / AISI SS 316' },
         { label: 'Surface Finish', val: 'Precision turned, ground, and high-luster buffed' },
         { label: 'Shaft Types', val: 'Live Shaft or Dead Shaft with internal precision bearings' },
