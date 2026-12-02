@@ -484,6 +484,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'Aluminium Rollers',
       categorySlug: 'aluminium',
       subtitle: 'Lightweight Low-Inertia Web Guiding Roller (Speeds Up to 800 m/min)',
+      runout: 'Micro Runout < 0.05 mm',
       mainImg: 'assets/images/products/aluminium_guide_roller.webp',
       relatedImgs: [
         { src: 'assets/images/products/aluminium_guide_roller.webp', title: 'Guide Roller Full' },
@@ -507,6 +508,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'Aluminium Rollers',
       categorySlug: 'aluminium',
       subtitle: 'Hard-Anodized (up to 50 µm) Wear & Scratch Resistant Aluminium Roller',
+      runout: null,
       mainImg: 'assets/images/products/aluminium_anodized_roller.webp',
       relatedImgs: [
         { src: 'assets/images/products/aluminium_anodized_roller.webp', title: 'Anodized Shell View' },
@@ -532,6 +534,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'Scroll Rollers',
       categorySlug: 'scroll',
       subtitle: 'Stainless Steel Fabric Expander & Wrinkle Removal Roller (Wire / T-Type)',
+      hideStageFooter: true,
       mainImg: 'assets/images/products/ss_scroll_roller.webp',
       relatedImgs: [
         { src: 'assets/images/products/ss_scroll_roller.webp', title: 'SS Scroll Roller' },
@@ -555,6 +558,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'Scroll Rollers',
       categorySlug: 'scroll',
       subtitle: 'Lightweight Aluminium Wrinkle-Free Expander Roller (Round Wire & T-Type)',
+      hideStageFooter: true,
       mainImg: 'assets/images/products/aluminium_scroll_roller.webp',
       relatedImgs: [
         { src: 'assets/images/products/aluminium_scroll_roller.webp', title: 'Aluminium Scroll Roller' },
@@ -579,6 +583,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'Mild Steel & Industrial Rollers',
       categorySlug: 'mild-steel',
       subtitle: 'Precision Cambered Anti-Bowing Industrial Roller',
+      runout: null,
       mainImg: 'assets/images/products/anti_deflection_roller.webp',
       relatedImgs: [
         { src: 'assets/images/products/anti_deflection_roller.webp', title: 'Anti Deflection Roller' },
@@ -601,6 +606,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'Mild Steel & Industrial Rollers',
       categorySlug: 'mild-steel',
       subtitle: 'High-Pressure Pinch & Pull Traction Industrial Roller',
+      runout: null,
       mainImg: 'assets/images/products/nip_roller.webp',
       relatedImgs: [
         { src: 'assets/images/products/nip_roller.webp', title: 'NIP Roller Body' },
@@ -622,6 +628,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'Coated Rollers',
       categorySlug: 'coated',
       subtitle: 'Rubber, Polyurethane, Teflon & Ebonite Covered Rollers',
+      runout: null,
       mainImg: 'assets/images/products/coated_rollers.webp',
       relatedImgs: [
         { src: 'assets/images/products/coated_rollers.webp', title: 'Coated Rollers Range' },
