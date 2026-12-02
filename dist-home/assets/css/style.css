@@ -1863,6 +1863,10 @@ textarea.form-control {
     display: block;
   }
 
+  .header-action .btn-primary {
+    display: none;
+  }
+
   .mobile-nav-toggle {
     display: block;
     z-index: 120;
