@@ -779,8 +779,23 @@ document.addEventListener('DOMContentLoaded', () => {
         <span class="thumb-caption">${imgObj.title || `View ${idx + 1}`}</span>
       `;
 
-      // Click to switch main image with smooth transition
+      // Click: navigate to matching product if thumbnail represents another product, else switch preview image
       thumbBtn.addEventListener('click', () => {
+        let targetSlug = imgObj.productSlug || null;
+        if (!targetSlug && imgObj.src && imgObj.src !== product.mainImg) {
+          for (const key in productDatabase) {
+            if (key !== slug && productDatabase[key].mainImg === imgObj.src) {
+              targetSlug = key;
+              break;
+            }
+          }
+        }
+
+        if (targetSlug && productDatabase[targetSlug]) {
+          window.location.href = `product-detail.html?product=${encodeURIComponent(targetSlug)}`;
+          return;
+        }
+
         const allThumbs = thumbsContainer.querySelectorAll('.detail-thumb-item');
         allThumbs.forEach(t => t.classList.remove('active'));
         thumbBtn.classList.add('active');

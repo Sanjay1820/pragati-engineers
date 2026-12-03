@@ -1949,6 +1949,7 @@ textarea.form-control {
   gap: 20px;
   position: sticky;
   top: 105px;
+  min-width: 0;
 }
 
 .detail-main-stage {
@@ -2021,6 +2022,9 @@ textarea.form-control {
   border-radius: var(--radius-md);
   padding: 18px;
   box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .detail-thumbs-title {
@@ -2042,8 +2046,9 @@ textarea.form-control {
 
 .detail-thumbs-row {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
 }
 
 .detail-thumb-item {
@@ -2059,6 +2064,10 @@ textarea.form-control {
   transition: all var(--transition-fast);
   outline: none;
   min-height: 98px;
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .detail-thumb-item:hover {
@@ -2093,10 +2102,10 @@ textarea.form-control {
   color: var(--steel-slate);
   margin-top: 6px;
   text-align: center;
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.25;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: break-word;
   max-width: 100%;
 }
 
@@ -2394,7 +2403,7 @@ textarea.form-control {
     font-size: 1.85rem;
   }
   .detail-thumbs-row {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
